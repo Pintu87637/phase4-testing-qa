@@ -67,12 +67,28 @@ Executed via `npm run test:coverage` on Node.js v24.11.0:
 
 ---
 
-## 7. GitHub Workflow & Continuous Integration Process
-To ensure every contribution meets production standards, the repository includes:
-1. **GitHub Actions CI (`.github/workflows/ci.yml`)**: Automatically runs all 6 test layers plus coverage verification on every `push` and `pull_request` targeting `main`.
-2. **Pull Request Template (`.github/PULL_REQUEST_TEMPLATE.md`)**: Enforces self-verification against all test commands and `docs/CODE_REVIEW_CHECKLIST.md`.
-3. **Issue Templates (`.github/ISSUE_TEMPLATE/`)**: Standardized `bug_report.md` (QA Defect) and `test_case_request.md` (UAT/Test proposal).
-4. **Contributing Guide (`CONTRIBUTING.md`)**: Documents branch naming, local pre-push checks, and peer review gates.
+## 7. Complete GitHub Process, CI/CD Pipeline & Governance
+To make quality enforcement repeatable across every commit and collaborator, the complete GitHub engineering process is implemented in the repository:
+
+### 7.1 Git Repository Setup & Release History
+- Initialized Git repository on `main` (`git init -b main`) with [.gitignore](../.gitignore) excluding `node_modules/`, `*.cpuprofile`, and `.DS_Store`.
+- Configured remote `origin` → `https://github.com/Pintu87637/phase4-testing-qa.git` with signed commits (`e1ca401`, `7f965ea`, `dd4a79b`).
+
+### 7.2 Branching Strategy & Local Pre-Push Gate (`CONTRIBUTING.md`)
+- Protected `main` workflow: feature work uses `feat/<name>`, defect fixes use `fix/<defect-id>-<name>`, and documentation updates use `docs/<name>`.
+- Before pushing any branch, contributors run all 6 testing layers plus `npm run test:coverage`.
+
+### 7.3 Pull Request Template & Peer Code Review (`.github/PULL_REQUEST_TEMPLATE.md`)
+- Every PR automatically loads a mandatory QA checklist verifying `test:unit`, `test:edge`, `test:integration`, `test:system`, `test:uat`, `test:perf`, `test:coverage`, and adherence to `docs/CODE_REVIEW_CHECKLIST.md` (correctness, atomicity, defensive copies, typed error codes, security limits, and $O(1)$ indexing).
+
+### 7.4 QA Issue & Defect Templates (`.github/ISSUE_TEMPLATE/`)
+- `bug_report.md` (`[DEFECT]`): Captures endpoint/module, input payload, observed vs. expected behavior, severity (`Critical` / `High` / `Medium` / `Low`), `X-Request-Id` trace header, and Node.js version.
+- `test_case_request.md` (`[TEST]`): Captures testing layer and `Given / When / Then` acceptance criteria for new unit, edge-case, integration, or UAT tests.
+
+### 7.5 Automated GitHub Actions CI Pipeline (`.github/workflows/ci.yml`)
+- **Triggers**: Automatically executes on `push` to `main` and `pull_request` targeting `main`.
+- **Environment**: `ubuntu-latest` with Node.js `24.x` (`actions/checkout@v4` + `actions/setup-node@v4`).
+- **Pipeline Stages**: Runs `npm run test:unit` → `test:edge` → `test:integration` → `test:system` → `test:uat` → `test:perf` → `test:coverage`, surfacing live build status via the CI badge in `README.md`.
 
 ---
 

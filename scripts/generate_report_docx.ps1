@@ -162,14 +162,36 @@ Add-Bullet $body "Root Cause: " "readJsonBody() in src/server.js called req.dest
 Add-Bullet $body "Resolution & Verification: " "Replaced req.destroy() with req.pause() in readJsonBody() and added Connection: close on 413 responses in sendJson(). Re-running npm run test:coverage verified all 28 tests passing."
 
 # ==================== SECTION 7 ====================
-Add-Heading1 $body "7. GitHub Workflow, CI/CD & Peer Code Review Process"
-Add-Para $body "To make quality enforcement automatic across team collaboration, the GitHub repository integrates standard engineering governance:"
-Add-Table $body @("GitHub Artifact", "Path", "Purpose in QA Lifecycle") @(
-  @("CI Pipeline Workflow", ".github/workflows/ci.yml", "Runs all 6 test suites & coverage check on Node 24.x for every push and PR"),
+Add-Heading1 $body "7. Complete GitHub Process, CI/CD Pipeline & Governance"
+Add-Para $body "To make software quality enforcement automatic across every commit, pull request, and collaborator, the full GitHub engineering lifecycle was configured and pushed to https://github.com/Pintu87637/phase4-testing-qa:"
+
+Add-Heading2 $body "7.1 Repository Initialization, .gitignore & Remote Sync"
+Add-Bullet $body "Repository Setup: " "Initialized local Git on branch main (git init -b main) with .gitignore excluding node_modules/, *.cpuprofile, and OS metadata (.DS_Store)."
+Add-Bullet $body "Remote Integration: " "Configured origin remote to https://github.com/Pintu87637/phase4-testing-qa.git with clean commit history tracking application modules, test suites, CI workflows, and generated QA reports."
+
+Add-Heading2 $body "7.2 Branching Strategy & Local Pre-Push Verification (CONTRIBUTING.md)"
+Add-Bullet $body "Structured Branching: " "Changes follow feat/<short-name> for features, fix/<defect-id>-<short-name> for defect fixes, and docs/<short-name> for documentation updates rather than committing untested work to main."
+Add-Bullet $body "Local Quality Gate: " "Contributors run test:unit, test:edge, test:integration, test:system, test:uat, test:perf, and test:coverage locally prior to pushing."
+
+Add-Heading2 $body "7.3 Automated GitHub Actions CI Pipeline (.github/workflows/ci.yml)"
+Add-Bullet $body "Triggers & Runner: " "Workflow 'Phase 4 QA CI Pipeline' triggers automatically on every push and pull_request to main, running on ubuntu-latest with Node.js 24.x (actions/checkout@v4 and actions/setup-node@v4)."
+Add-Bullet $body "Sequential Verification Stages: " "Executes all 7 verification steps in order: npm run test:unit -> test:edge -> test:integration -> test:system -> test:uat -> test:perf -> test:coverage. Any failing test or SLA violation blocks PR merge, and live build status is displayed via the README.md CI badge."
+
+Add-Heading2 $body "7.4 Pull Request Governance & Peer Code Review"
+Add-Bullet $body "PR Checklist (.github/PULL_REQUEST_TEMPLATE.md): " "Every Pull Request automatically populates a mandatory QA verification checklist covering all 6 testing layers, coverage checks, and defect/issue linking."
+Add-Bullet $body "Peer Review Rubric (docs/CODE_REVIEW_CHECKLIST.md): " "Reviewers verify boundary checks, integer-cent math, atomic compensating rollbacks, defensive copies, typed HTTP errors, O(1) Map indexing, and test assertions before squash-and-merge."
+
+Add-Heading2 $body "7.5 Standardized Issue & Defect Tracking (.github/ISSUE_TEMPLATE/)"
+Add-Bullet $body "QA Defect Reports (bug_report.md): " "Structured [DEFECT] template capturing module/endpoint, input payload, observed vs. expected behavior, severity (Critical/High/Medium/Low), X-Request-Id trace header, and Node.js version."
+Add-Bullet $body "Test & UAT Proposals (test_case_request.md): " "Structured [TEST] template capturing target testing layer and Given/When/Then scenarios for continuous regression expansion."
+
+Add-Table $body @("GitHub Process Artifact", "Repository Path", "Lifecycle Role & Gate") @(
+  @("CI Pipeline Workflow", ".github/workflows/ci.yml", "Automated 7-stage test & coverage verification on push/PR (Node 24.x)"),
   @("Pull Request Template", ".github/PULL_REQUEST_TEMPLATE.md", "Enforces pre-merge QA checklist & peer review sign-off"),
-  @("Bug Report Template", ".github/ISSUE_TEMPLATE/bug_report.md", "Standardizes defect reproduction, severity & X-Request-Id logging"),
+  @("Bug Report Template", ".github/ISSUE_TEMPLATE/bug_report.md", "Standardizes defect reproduction, severity & X-Request-Id tracing"),
   @("Test Case Proposal", ".github/ISSUE_TEMPLATE/test_case_request.md", "Captures Given/When/Then scenarios for new edge cases & UAT"),
-  @("Contributing Guide", "CONTRIBUTING.md", "Defines branching (feat/*, fix/*, docs/*), local verification & merge rules"),
+  @("Contributing Guide", "CONTRIBUTING.md", "Defines feat/fix/docs branching, local verification & merge workflow"),
+  @("Ignore Rules", ".gitignore", "Prevents node_modules, CPU profiles & temp artifacts from entering Git"),
   @("Code Review Rubric", "docs/CODE_REVIEW_CHECKLIST.md", "Evaluates correctness, modularity, defensive copies, security & coverage")
 ) @(2200, 3200, 3960)
 
