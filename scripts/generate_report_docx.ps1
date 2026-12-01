@@ -204,10 +204,21 @@ $($body.ToString())
 </w:document>
 "@
 
-[System.IO.File]::WriteAllText("$buildDir\[Content_Types].xml", $contentTypes, [System.Text.Encoding]::UTF8)
-[System.IO.File]::WriteAllText("$buildDir\_rels\.rels", $rootRels, [System.Text.Encoding]::UTF8)
-[System.IO.File]::WriteAllText("$buildDir\word\document.xml", $documentXml, [System.Text.Encoding]::UTF8)
+$zipStream = [System.IO.File]::Open($outputDocx, [System.IO.FileMode]::Create)
+$archive = New-Object System.IO.Compression.ZipArchive($zipStream, [System.IO.Compression.ZipArchiveMode]::Create, $false)
 
-[System.IO.Compression.ZipFile]::CreateFromDirectory($buildDir, $outputDocx)
+function Add-ZipEntry([System.IO.Compression.ZipArchive]$arch, [string]$entryName, [string]$content) {
+  $entry = $arch.CreateEntry($entryName, [System.IO.Compression.CompressionLevel]::Optimal)
+  $writer = New-Object System.IO.StreamWriter($entry.Open(), (New-Object System.Text.UTF8Encoding($false)))
+  $writer.Write($content)
+  $writer.Dispose()
+}
+
+Add-ZipEntry $archive "[Content_Types].xml" $contentTypes
+Add-ZipEntry $archive "_rels/.rels" $rootRels
+Add-ZipEntry $archive "word/document.xml" $documentXml
+
+$archive.Dispose()
+$zipStream.Dispose()
 Remove-Item -Recurse -Force $buildDir
 Write-Output "Generated formatted report: $outputDocx"
