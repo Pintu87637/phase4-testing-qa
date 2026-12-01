@@ -1,4 +1,6 @@
-﻿Add-Type -AssemblyName System.IO.Compression.FileSystem
+﻿$ErrorActionPreference = "Stop"
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $projectDir = "C:\Users\mruty\.gemini\antigravity\scratch\phase4-testing-qa"
 $buildDir = Join-Path $env:TEMP "phase4_docx_build"
