@@ -1,0 +1,17 @@
+{
+  "name": "phase4-testing-qa",
+  "version": "1.0.0",
+  "description": "Phase 4 Testing and Quality Assurance reference project: unit, integration, edge-case, system, UAT, and performance testing with zero external dependencies.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/**/*.test.js",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:integration": "node --test tests/integration/*.test.js",
+    "test:edge": "node --test tests/edge-cases/*.test.js",
+    "test:system": "node --test tests/system/*.test.js",
+    "test:uat": "node --test tests/uat/*.test.js",
+    "test:perf": "node --test tests/performance/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.js"
+  }
+}
