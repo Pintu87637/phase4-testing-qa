@@ -1,0 +1,46 @@
+name: Phase 4 QA CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  qa-verification:
+    name: Testing Pyramid & Coverage (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [24.x]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run Unit Tests
+        run: npm run test:unit
+
+      - name: Run Edge-Case & Error-Handling Tests
+        run: npm run test:edge
+
+      - name: Run Integration Tests
+        run: npm run test:integration
+
+      - name: Run System (HTTP API) Tests
+        run: npm run test:system
+
+      - name: Run User Acceptance Tests (UAT)
+        run: npm run test:uat
+
+      - name: Run Performance Benchmarks
+        run: npm run test:perf
+
+      - name: Run Full Suite with Coverage Report
+        run: npm run test:coverage
